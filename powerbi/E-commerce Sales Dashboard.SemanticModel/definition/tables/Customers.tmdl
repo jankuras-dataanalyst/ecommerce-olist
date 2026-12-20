@@ -1,0 +1,82 @@
+table Customers
+
+	measure 'All Customers' = COUNTROWS(Customers)
+		formatString: #,0
+		displayFolder: Customers
+
+	/// Customers who placed more than one order.
+	measure 'Repeat Customers %' =
+			VAR RepeatCustomers = CALCULATE(COUNTROWS(Customers), Customers[orders_count] > 1)
+			RETURN
+			    DIVIDE(RepeatCustomers, COUNTROWS(Customers)) * 100
+		formatString: #,0.0
+		displayFolder: Customers
+
+	measure 'Revenue From Repeat %' =
+			VAR RepeatSpend = CALCULATE(SUM(Customers[total_spent]), Customers[orders_count] > 1)
+			RETURN
+			    DIVIDE(RepeatSpend, SUM(Customers[total_spent])) * 100
+		formatString: #,0.0
+		displayFolder: Customers
+
+	measure 'Avg Orders per Customer' = AVERAGE(Customers[orders_count])
+		formatString: 0.000
+		displayFolder: Customers
+
+	column customer_id
+		dataType: string
+		isKey
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column first_order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cohort_month
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column orders_count
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: orders_count
+
+	column total_spent
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: total_spent
+
+	column customer_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_type
+
+	partition Customers = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(Web.Contents(BaseUrl & "data/model/customers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Selected = Table.SelectColumns(Headers, {"customer_id", "customer_state", "first_order_date", "cohort_month", "orders_count", "total_spent", "customer_type"}),
+			    Typed = Table.TransformColumnTypes(Selected, {{"customer_id", type text}, {"customer_state", type text}, {"first_order_date", type date}, {"cohort_month", type date}, {"orders_count", Int64.Type}, {"total_spent", type number}, {"customer_type", type text}}, "en-US")
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table

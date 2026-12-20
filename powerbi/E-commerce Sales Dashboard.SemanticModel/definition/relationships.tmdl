@@ -1,0 +1,12 @@
+relationship items_orders
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Order Items'.order_id
+	toColumn: Orders.order_id
+
+relationship orders_customers
+	fromColumn: Orders.customer_id
+	toColumn: Customers.customer_id
+
+relationship orders_date
+	fromColumn: Orders.purchase_date
+	toColumn: Date.Date

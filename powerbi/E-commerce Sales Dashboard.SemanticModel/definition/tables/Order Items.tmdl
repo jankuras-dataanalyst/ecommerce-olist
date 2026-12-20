@@ -1,0 +1,85 @@
+table 'Order Items'
+
+	/// Value of the products only (without freight).
+	measure 'Product Revenue' = SUM('Order Items'[price])
+		formatString: #,0
+		displayFolder: Products
+
+	measure 'Items Sold' = COUNTROWS('Order Items')
+		formatString: #,0
+		displayFolder: Products
+
+	measure 'Revenue Share %' =
+			VAR AllCategories = CALCULATE([Product Revenue], REMOVEFILTERS('Order Items'[category]))
+			RETURN
+			    DIVIDE([Product Revenue], AllCategories) * 100
+		formatString: #,0.0
+		displayFolder: Products
+
+	measure 'Avg Item Price' = AVERAGE('Order Items'[price])
+		formatString: #,0.00
+		displayFolder: Products
+
+	measure 'Sellers Count' = DISTINCTCOUNT('Order Items'[seller_id])
+		formatString: #,0
+		displayFolder: Products
+
+	column order_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column item_number
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: item_number
+
+	column product_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column seller_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	column price
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: price
+
+	column freight_value
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: freight_value
+
+	partition 'Order Items' = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(Web.Contents(BaseUrl & "data/model/order_items.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Selected = Table.SelectColumns(Headers, {"order_id", "item_number", "product_id", "category", "seller_id", "seller_state", "price", "freight_value"}),
+			    Typed = Table.TransformColumnTypes(Selected, {{"order_id", type text}, {"item_number", Int64.Type}, {"product_id", type text}, {"category", type text}, {"seller_id", type text}, {"seller_state", type text}, {"price", type number}, {"freight_value", type number}}, "en-US")
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table

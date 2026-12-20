@@ -1,0 +1,52 @@
+table 'Cohort Retention'
+
+	/// Share of the cohort's customers who ordered again N months after their first order.
+	measure 'Retention %' = AVERAGE('Cohort Retention'[retention_pct])
+		formatString: 0.00
+		displayFolder: Customers
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-mm
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cohort_customers
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: cohort_customers
+
+	column months_after_first_order
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: months_after_first_order
+
+	column active_customers
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: active_customers
+
+	column retention_pct
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: retention_pct
+
+	partition 'Cohort Retention' = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(Web.Contents(BaseUrl & "data/analysis/05_cohort_retention.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Selected = Table.SelectColumns(Headers, {"cohort_month", "cohort_customers", "months_after_first_order", "active_customers", "retention_pct"}),
+			    Typed = Table.TransformColumnTypes(Selected, {{"cohort_month", type date}, {"cohort_customers", Int64.Type}, {"months_after_first_order", Int64.Type}, {"active_customers", Int64.Type}, {"retention_pct", type number}}, "en-US"),
+			    Filtered = Table.SelectRows(Typed, each [months_after_first_order] >= 1 and [months_after_first_order] <= 12)
+			in
+			    Filtered
+
+	annotation PBI_ResultType = Table

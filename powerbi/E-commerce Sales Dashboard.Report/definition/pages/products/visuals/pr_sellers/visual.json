@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "pr_sellers",
+  "position": {
+    "x": 796,
+    "y": 202,
+    "z": 8000,
+    "width": 464,
+    "height": 498,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Seller Groups"
+                    }
+                  },
+                  "Property": "seller_group_name"
+                }
+              },
+              "queryRef": "Seller Groups.seller_group_name",
+              "nativeQueryRef": "seller_group_name",
+              "displayName": "Sellers ranked by revenue"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Seller Groups"
+                    }
+                  },
+                  "Property": "Seller Revenue Share %"
+                }
+              },
+              "queryRef": "Seller Groups.Seller Revenue Share %",
+              "nativeQueryRef": "Seller Revenue Share %",
+              "displayName": "Share of revenue, %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Share of revenue by seller group: the top 10% of sellers make 67%'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
