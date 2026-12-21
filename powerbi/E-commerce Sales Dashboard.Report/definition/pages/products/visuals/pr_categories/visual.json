@@ -5,8 +5,8 @@
     "x": 20,
     "y": 202,
     "z": 7000,
-    "width": 760,
     "height": 498,
+    "width": 760,
     "tabOrder": 7000
   },
   "visual": {
@@ -123,8 +123,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "visualContainerObjects": {

@@ -1,8 +1,10 @@
 table Customers
+	lineageTag: 91abe380-01e1-4881-ab2c-f4996db24059
 
 	measure 'All Customers' = COUNTROWS(Customers)
 		formatString: #,0
 		displayFolder: Customers
+		lineageTag: 6b78b805-128a-409f-bcea-4f4deaba87f9
 
 	/// Customers who placed more than one order.
 	measure 'Repeat Customers %' =
@@ -11,6 +13,7 @@ table Customers
 			    DIVIDE(RepeatCustomers, COUNTROWS(Customers)) * 100
 		formatString: #,0.0
 		displayFolder: Customers
+		lineageTag: b3a521c0-d859-49b9-9b0c-3546ac77d114
 
 	measure 'Revenue From Repeat %' =
 			VAR RepeatSpend = CALCULATE(SUM(Customers[total_spent]), Customers[orders_count] > 1)
@@ -18,26 +21,31 @@ table Customers
 			    DIVIDE(RepeatSpend, SUM(Customers[total_spent])) * 100
 		formatString: #,0.0
 		displayFolder: Customers
+		lineageTag: 25a47b85-0146-4a40-888d-cb3cf2b7d145
 
 	measure 'Avg Orders per Customer' = AVERAGE(Customers[orders_count])
 		formatString: 0.000
 		displayFolder: Customers
+		lineageTag: 023f7ea0-da97-4176-8331-ce2a9a6d3998
 
 	column customer_id
 		dataType: string
-		isKey
 		isHidden
+		isKey
+		lineageTag: 8e55a8c9-75c5-45d4-abd9-735c202429bc
 		summarizeBy: none
 		sourceColumn: customer_id
 
 	column customer_state
 		dataType: string
+		lineageTag: 653ec198-f87b-4e41-a182-22bb5257c0c2
 		summarizeBy: none
 		sourceColumn: customer_state
 
 	column first_order_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: f2ee3691-d961-4f7f-804a-2c3f47e4fb47
 		summarizeBy: none
 		sourceColumn: first_order_date
 
@@ -46,6 +54,7 @@ table Customers
 	column cohort_month
 		dataType: dateTime
 		formatString: mmm yyyy
+		lineageTag: ae60ed78-cdca-47b1-b4fb-3a4af180fb01
 		summarizeBy: none
 		sourceColumn: cohort_month
 
@@ -54,29 +63,33 @@ table Customers
 	column orders_count
 		dataType: int64
 		formatString: 0
+		lineageTag: a1d6804d-694c-4c24-a461-026ac06c223f
 		summarizeBy: none
 		sourceColumn: orders_count
 
 	column total_spent
 		dataType: double
 		formatString: #,0.00
+		lineageTag: c91da3b8-e376-40c5-9974-d402d9bcd5f7
 		summarizeBy: none
 		sourceColumn: total_spent
 
 	column customer_type
 		dataType: string
+		lineageTag: 574ca38a-5442-4a4b-bb47-4d831076fe7b
 		summarizeBy: none
 		sourceColumn: customer_type
 
 	partition Customers = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(Web.Contents(BaseUrl & "data/model/customers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-			    Selected = Table.SelectColumns(Headers, {"customer_id", "customer_state", "first_order_date", "cohort_month", "orders_count", "total_spent", "customer_type"}),
-			    Typed = Table.TransformColumnTypes(Selected, {{"customer_id", type text}, {"customer_state", type text}, {"first_order_date", type date}, {"cohort_month", type date}, {"orders_count", Int64.Type}, {"total_spent", type number}, {"customer_type", type text}}, "en-US")
-			in
-			    Typed
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/model/customers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Headers, {"customer_id", "customer_state", "first_order_date", "cohort_month", "orders_count", "total_spent", "customer_type"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"customer_id", type text}, {"customer_state", type text}, {"first_order_date", type date}, {"cohort_month", type date}, {"orders_count", Int64.Type}, {"total_spent", type number}, {"customer_type", type text}}, "en-US")
+				in
+				    Typed
 
 	annotation PBI_ResultType = Table
+

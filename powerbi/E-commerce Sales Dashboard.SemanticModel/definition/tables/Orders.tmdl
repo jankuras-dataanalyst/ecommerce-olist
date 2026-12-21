@@ -1,30 +1,37 @@
 table Orders
+	lineageTag: c50cc422-e0ee-45f4-ac7d-a78ed0670210
 
 	/// Value of the items + freight paid by the customer, in Brazilian reais (BRL).
 	measure Revenue = SUM(Orders[order_value])
 		formatString: #,0
 		displayFolder: Sales
+		lineageTag: 89d752a9-9a74-46a1-9050-1fc75c624272
 
 	measure 'Orders Count' = COUNTROWS(Orders)
 		formatString: #,0
 		displayFolder: Sales
+		lineageTag: 71734e18-ae64-4310-b28a-cea329b226b3
 
 	measure 'Customers Count' = DISTINCTCOUNT(Orders[customer_id])
 		formatString: #,0
 		displayFolder: Sales
+		lineageTag: 9ec87c43-d3fd-400f-a879-e6886dbc397f
 
 	measure 'Avg Order Value' = DIVIDE([Revenue], [Orders Count])
 		formatString: #,0.00
 		displayFolder: Sales
+		lineageTag: b2615a95-defc-4646-8f6c-379e9fc5c8cc
 
 	/// Part of the order value that the customer paid for delivery.
 	measure 'Freight Share %' = DIVIDE(SUM(Orders[freight_value]), SUM(Orders[order_value])) * 100
 		formatString: #,0.0
 		displayFolder: Sales
+		lineageTag: 7afc0ff9-1689-4071-a7cf-133390a2494e
 
 	measure 'Avg Review' = AVERAGE(Orders[review_score])
 		formatString: 0.00
 		displayFolder: Delivery & reviews
+		lineageTag: 7c686e01-5e80-4bd1-82a4-0554a3d297e9
 
 	/// Share of reviews with 1 or 2 stars out of 5.
 	measure 'Bad Reviews %' =
@@ -34,10 +41,12 @@ table Orders
 			    DIVIDE(BadOrders, ReviewedOrders) * 100
 		formatString: #,0.0
 		displayFolder: Delivery & reviews
+		lineageTag: 4923ce89-59d2-426f-960d-82ae02ae214a
 
 	measure 'Avg Delivery Days' = AVERAGE(Orders[delivery_days])
 		formatString: #,0.0
 		displayFolder: Delivery & reviews
+		lineageTag: 66600c8a-40c8-4162-858f-d4195f049bc3
 
 	/// Delivered orders that arrived after the date promised to the customer.
 	measure 'Late Orders %' =
@@ -47,6 +56,7 @@ table Orders
 			    DIVIDE(LateOrders, DeliveredOrders) * 100
 		formatString: #,0.0
 		displayFolder: Delivery & reviews
+		lineageTag: 23cfbbe9-fb93-4498-b7ef-6e6673a73c4a
 
 	measure 'Data Period' =
 			VAR FirstDay = CALCULATE(MIN(Orders[purchase_date]), REMOVEFILTERS())
@@ -54,29 +64,34 @@ table Orders
 			RETURN
 			    "Olist orders · " & FORMAT(FirstDay, "mmm yyyy") & " – " & FORMAT(LastDay, "mmm yyyy") & " · values in BRL"
 		displayFolder: Sales
+		lineageTag: 95910751-6033-4c57-a3ba-ba033b8d59d4
 
 	column order_id
 		dataType: string
-		isKey
 		isHidden
+		isKey
+		lineageTag: e4b885d1-afbd-4908-aa0b-eb22d117c9ac
 		summarizeBy: none
 		sourceColumn: order_id
 
 	column customer_id
 		dataType: string
 		isHidden
+		lineageTag: cd04d647-3aa0-4eaf-a79c-00c06102655f
 		summarizeBy: none
 		sourceColumn: customer_id
 
 	column order_status
 		dataType: string
+		lineageTag: 8cfbeef7-e441-45a4-81f4-f865afe2d947
 		summarizeBy: none
 		sourceColumn: order_status
 
 	column purchase_date
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 8e4a0aa9-020b-484c-8867-5779fcd62aa9
 		summarizeBy: none
 		sourceColumn: purchase_date
 
@@ -85,84 +100,97 @@ table Orders
 	column items_count
 		dataType: int64
 		formatString: 0
+		lineageTag: 79e7ff80-e904-4478-95aa-b5048867cf04
 		summarizeBy: none
 		sourceColumn: items_count
 
 	column items_value
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 03c9dc52-5835-478c-96b2-f45bb43a31ea
 		summarizeBy: none
 		sourceColumn: items_value
 
 	column freight_value
 		dataType: double
 		formatString: #,0.00
+		lineageTag: f379a64c-170e-4a09-b408-15d6934f22d0
 		summarizeBy: none
 		sourceColumn: freight_value
 
 	column order_value
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 3cb3dac6-9961-4a10-8a11-24735cd75276
 		summarizeBy: none
 		sourceColumn: order_value
 
 	column payment_type
 		dataType: string
+		lineageTag: 88a6555b-9fef-4ed1-8a24-3fd9c1a37279
 		summarizeBy: none
 		sourceColumn: payment_type
 
 	column installments
 		dataType: int64
 		formatString: 0
+		lineageTag: ed3ffa51-a3a8-4d07-b2c3-55b8cd2d8e94
 		summarizeBy: none
 		sourceColumn: installments
 
 	column delivery_days
 		dataType: int64
 		formatString: 0
+		lineageTag: e27d61d2-a541-4451-a07a-a8cacbdb5d56
 		summarizeBy: none
 		sourceColumn: delivery_days
 
 	column days_late
 		dataType: int64
 		formatString: 0
+		lineageTag: f17c2ecb-7762-4491-9948-df1a13c5b653
 		summarizeBy: none
 		sourceColumn: days_late
 
 	column delivery_status
 		dataType: string
+		lineageTag: 19b836da-8840-4f1b-ba8b-fbfe203ed681
 		summarizeBy: none
 		sourceColumn: delivery_status
 		sortByColumn: delivery_status_order
 
 	column delivery_status_order
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
+		lineageTag: 223d59ac-0cde-4bab-815a-1ca97f615fca
 		summarizeBy: none
 		sourceColumn: delivery_status_order
 
 	column review_score
 		dataType: int64
 		formatString: 0
+		lineageTag: 12ff7a0b-ab65-4916-865d-64d015993891
 		summarizeBy: none
 		sourceColumn: review_score
 
 	column customer_order_number
 		dataType: int64
 		formatString: 0
+		lineageTag: 118bb0ac-679f-4d5f-829e-c1714d5dfcc2
 		summarizeBy: none
 		sourceColumn: customer_order_number
 
 	partition Orders = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(Web.Contents(BaseUrl & "data/model/orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-			    Selected = Table.SelectColumns(Headers, {"order_id", "customer_id", "order_status", "purchase_date", "items_count", "items_value", "freight_value", "order_value", "payment_type", "installments", "delivery_days", "days_late", "delivery_status", "delivery_status_order", "review_score", "customer_order_number"}),
-			    Typed = Table.TransformColumnTypes(Selected, {{"order_id", type text}, {"customer_id", type text}, {"order_status", type text}, {"purchase_date", type date}, {"items_count", Int64.Type}, {"items_value", type number}, {"freight_value", type number}, {"order_value", type number}, {"payment_type", type text}, {"installments", Int64.Type}, {"delivery_days", Int64.Type}, {"days_late", Int64.Type}, {"delivery_status", type text}, {"delivery_status_order", Int64.Type}, {"review_score", Int64.Type}, {"customer_order_number", Int64.Type}}, "en-US")
-			in
-			    Typed
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/model/orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Headers, {"order_id", "customer_id", "order_status", "purchase_date", "items_count", "items_value", "freight_value", "order_value", "payment_type", "installments", "delivery_days", "days_late", "delivery_status", "delivery_status_order", "review_score", "customer_order_number"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"order_id", type text}, {"customer_id", type text}, {"order_status", type text}, {"purchase_date", type date}, {"items_count", Int64.Type}, {"items_value", type number}, {"freight_value", type number}, {"order_value", type number}, {"payment_type", type text}, {"installments", Int64.Type}, {"delivery_days", Int64.Type}, {"days_late", Int64.Type}, {"delivery_status", type text}, {"delivery_status_order", Int64.Type}, {"review_score", Int64.Type}, {"customer_order_number", Int64.Type}}, "en-US")
+				in
+				    Typed
 
 	annotation PBI_ResultType = Table
+

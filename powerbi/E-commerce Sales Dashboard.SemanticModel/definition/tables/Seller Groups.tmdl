@@ -1,22 +1,27 @@
 table 'Seller Groups'
+	lineageTag: d6464c0a-5303-4087-985a-bad8106e3251
 
 	measure 'Seller Revenue Share %' = SUM('Seller Groups'[revenue_share_pct])
 		formatString: #,0.0
 		displayFolder: Sellers
+		lineageTag: d75d90c7-ec9d-4f70-8551-48366d664324
 
 	measure 'Seller Cumulative Share %' = MAX('Seller Groups'[cumulative_share_pct])
 		formatString: #,0.0
 		displayFolder: Sellers
+		lineageTag: be338670-2db5-4b85-b559-233364e04d8d
 
 	column seller_group
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
+		lineageTag: cd534e93-f176-4d72-bc75-4b7f0152309f
 		summarizeBy: none
 		sourceColumn: seller_group
 
 	column seller_group_name
 		dataType: string
+		lineageTag: 00982be5-682f-4488-96cf-7093e6ed7906
 		summarizeBy: none
 		sourceColumn: seller_group_name
 		sortByColumn: seller_group
@@ -24,36 +29,41 @@ table 'Seller Groups'
 	column sellers
 		dataType: int64
 		formatString: #,0
+		lineageTag: 9b0b27e1-b239-4fde-9795-b7201d596968
 		summarizeBy: none
 		sourceColumn: sellers
 
 	column revenue
 		dataType: double
 		formatString: #,0
+		lineageTag: ea293571-9c06-4b6c-94fb-6d7bcb1084dc
 		summarizeBy: none
 		sourceColumn: revenue
 
 	column revenue_share_pct
 		dataType: double
 		formatString: #,0.0
+		lineageTag: 106e900c-b35a-4311-bda5-fed3fa5b8ccb
 		summarizeBy: none
 		sourceColumn: revenue_share_pct
 
 	column cumulative_share_pct
 		dataType: double
 		formatString: #,0.0
+		lineageTag: d969fb0e-e77f-4628-97a5-6002f69400f9
 		summarizeBy: none
 		sourceColumn: cumulative_share_pct
 
 	partition 'Seller Groups' = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(Web.Contents(BaseUrl & "data/analysis/07_seller_concentration.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-			    Selected = Table.SelectColumns(Headers, {"seller_group", "seller_group_name", "sellers", "revenue", "revenue_share_pct", "cumulative_share_pct"}),
-			    Typed = Table.TransformColumnTypes(Selected, {{"seller_group", Int64.Type}, {"seller_group_name", type text}, {"sellers", Int64.Type}, {"revenue", type number}, {"revenue_share_pct", type number}, {"cumulative_share_pct", type number}}, "en-US")
-			in
-			    Typed
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/analysis/07_seller_concentration.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Headers, {"seller_group", "seller_group_name", "sellers", "revenue", "revenue_share_pct", "cumulative_share_pct"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"seller_group", Int64.Type}, {"seller_group_name", type text}, {"sellers", Int64.Type}, {"revenue", type number}, {"revenue_share_pct", type number}, {"cumulative_share_pct", type number}}, "en-US")
+				in
+				    Typed
 
 	annotation PBI_ResultType = Table
+

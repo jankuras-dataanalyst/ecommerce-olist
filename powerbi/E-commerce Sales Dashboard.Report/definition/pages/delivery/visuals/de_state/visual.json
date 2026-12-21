@@ -5,8 +5,8 @@
     "x": 700,
     "y": 8,
     "z": 1000,
-    "width": 240,
     "height": 80,
+    "width": 240,
     "tabOrder": 1000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Customers.customer_state",
-              "nativeQueryRef": "customer_state"
+              "nativeQueryRef": "customer_state",
+              "active": true
             }
           ]
         }

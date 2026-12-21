@@ -1,10 +1,12 @@
 table Date
+	lineageTag: 908ef008-08b3-44aa-ab40-2532ac1f7264
 	dataCategory: Time
 
 	column Date
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: ec63c39e-d5c5-455f-ae9a-a0d7cf25eb26
 		summarizeBy: none
 		sourceColumn: Date
 
@@ -13,18 +15,21 @@ table Date
 	column Year
 		dataType: int64
 		formatString: 0
+		lineageTag: 8e6a1650-6dd7-43ae-b0d6-70f83c86e0df
 		summarizeBy: none
 		sourceColumn: Year
 
 	column 'Month Number'
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
+		lineageTag: 9f4ff6d5-be94-477d-91c9-8edf780475d8
 		summarizeBy: none
 		sourceColumn: Month Number
 
 	column Month
 		dataType: string
+		lineageTag: 7c61ca6d-5155-4319-a1a3-b426e798ea57
 		summarizeBy: none
 		sourceColumn: Month
 		sortByColumn: 'Month Number'
@@ -32,6 +37,7 @@ table Date
 	column 'Month Start'
 		dataType: dateTime
 		formatString: mmm yyyy
+		lineageTag: d72a70b7-74bd-49c7-b68c-553cf227fe87
 		summarizeBy: none
 		sourceColumn: Month Start
 
@@ -40,16 +46,17 @@ table Date
 	partition Date = m
 		mode: import
 		source =
-			let
-			    StartDate = #date(2017, 1, 1),
-			    EndDate = #date(2018, 8, 31),
-			    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
-			    Base = Table.FromList(Dates, Splitter.SplitByNothing(), type table [Date = date]),
-			    AddYear = Table.AddColumn(Base, "Year", each Date.Year([Date]), Int64.Type),
-			    AddMonthNumber = Table.AddColumn(AddYear, "Month Number", each Date.Month([Date]), Int64.Type),
-			    AddMonth = Table.AddColumn(AddMonthNumber, "Month", each Date.ToText([Date], [Format = "MMM", Culture = "en-US"]), type text),
-			    AddMonthStart = Table.AddColumn(AddMonth, "Month Start", each Date.StartOfMonth([Date]), type date)
-			in
-			    AddMonthStart
+				let
+				    StartDate = #date(2017, 1, 1),
+				    EndDate = #date(2018, 8, 31),
+				    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+				    Base = Table.FromList(Dates, Splitter.SplitByNothing(), type table [Date = date]),
+				    AddYear = Table.AddColumn(Base, "Year", each Date.Year([Date]), Int64.Type),
+				    AddMonthNumber = Table.AddColumn(AddYear, "Month Number", each Date.Month([Date]), Int64.Type),
+				    AddMonth = Table.AddColumn(AddMonthNumber, "Month", each Date.ToText([Date], [Format = "MMM", Culture = "en-US"]), type text),
+				    AddMonthStart = Table.AddColumn(AddMonth, "Month Start", each Date.StartOfMonth([Date]), type date)
+				in
+				    AddMonthStart
 
 	annotation PBI_ResultType = Table
+

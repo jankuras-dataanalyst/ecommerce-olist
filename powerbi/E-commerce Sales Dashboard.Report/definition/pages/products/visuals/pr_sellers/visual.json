@@ -5,8 +5,8 @@
     "x": 796,
     "y": 202,
     "z": 8000,
-    "width": 464,
     "height": 498,
+    "width": 464,
     "tabOrder": 8000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "Seller Groups.seller_group_name",
               "nativeQueryRef": "seller_group_name",
+              "active": true,
               "displayName": "Sellers ranked by revenue"
             }
           ]

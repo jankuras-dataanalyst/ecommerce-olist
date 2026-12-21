@@ -1,13 +1,16 @@
 table 'Cohort Retention'
+	lineageTag: 18d497e9-c839-446f-bc75-61eef5630d04
 
 	/// Share of the cohort's customers who ordered again N months after their first order.
 	measure 'Retention %' = AVERAGE('Cohort Retention'[retention_pct])
 		formatString: 0.00
 		displayFolder: Customers
+		lineageTag: c6afc77a-5776-43e7-bbc0-b58690897d99
 
 	column cohort_month
 		dataType: dateTime
 		formatString: yyyy-mm
+		lineageTag: 1e097fa9-be59-424c-aef1-a5ee58c2d491
 		summarizeBy: none
 		sourceColumn: cohort_month
 
@@ -16,37 +19,42 @@ table 'Cohort Retention'
 	column cohort_customers
 		dataType: int64
 		formatString: #,0
+		lineageTag: a0e8046d-c6f9-4ad6-8cc6-e8e6b4b87dc3
 		summarizeBy: none
 		sourceColumn: cohort_customers
 
 	column months_after_first_order
 		dataType: int64
 		formatString: 0
+		lineageTag: 6ed55892-47a7-43b8-9eaa-93f108d4d833
 		summarizeBy: none
 		sourceColumn: months_after_first_order
 
 	column active_customers
 		dataType: int64
 		formatString: #,0
+		lineageTag: bc062d4c-1d80-44e2-beac-eaa1e88ab20b
 		summarizeBy: none
 		sourceColumn: active_customers
 
 	column retention_pct
 		dataType: double
 		formatString: 0.00
+		lineageTag: 5aa023cf-a371-46a4-8b82-e93d6f82987d
 		summarizeBy: none
 		sourceColumn: retention_pct
 
 	partition 'Cohort Retention' = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(Web.Contents(BaseUrl & "data/analysis/05_cohort_retention.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-			    Selected = Table.SelectColumns(Headers, {"cohort_month", "cohort_customers", "months_after_first_order", "active_customers", "retention_pct"}),
-			    Typed = Table.TransformColumnTypes(Selected, {{"cohort_month", type date}, {"cohort_customers", Int64.Type}, {"months_after_first_order", Int64.Type}, {"active_customers", Int64.Type}, {"retention_pct", type number}}, "en-US"),
-			    Filtered = Table.SelectRows(Typed, each [months_after_first_order] >= 1 and [months_after_first_order] <= 12)
-			in
-			    Filtered
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "data/analysis/05_cohort_retention.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Headers, {"cohort_month", "cohort_customers", "months_after_first_order", "active_customers", "retention_pct"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"cohort_month", type date}, {"cohort_customers", Int64.Type}, {"months_after_first_order", Int64.Type}, {"active_customers", Int64.Type}, {"retention_pct", type number}}, "en-US"),
+				    Filtered = Table.SelectRows(Typed, each [months_after_first_order] >= 1 and [months_after_first_order] <= 12)
+				in
+				    Filtered
 
 	annotation PBI_ResultType = Table
+

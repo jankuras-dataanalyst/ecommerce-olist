@@ -5,8 +5,8 @@
     "x": 896,
     "y": 202,
     "z": 6000,
-    "width": 364,
     "height": 498,
+    "width": 364,
     "tabOrder": 6000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "Customers.customer_state",
               "nativeQueryRef": "customer_state",
+              "active": true,
               "displayName": "State"
             }
           ]
@@ -67,8 +68,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "visualContainerObjects": {

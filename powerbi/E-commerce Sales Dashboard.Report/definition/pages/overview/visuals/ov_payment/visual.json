@@ -5,8 +5,8 @@
     "x": 796,
     "y": 202,
     "z": 10000,
-    "width": 464,
     "height": 241,
+    "width": 464,
     "tabOrder": 10000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Orders.payment_type",
-              "nativeQueryRef": "payment_type"
+              "nativeQueryRef": "payment_type",
+              "active": true
             }
           ]
         },
@@ -66,8 +67,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "visualContainerObjects": {

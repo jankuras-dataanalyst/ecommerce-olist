@@ -5,8 +5,8 @@
     "x": 20,
     "y": 202,
     "z": 7000,
-    "width": 500,
     "height": 498,
+    "width": 500,
     "tabOrder": 7000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "Orders.delivery_status",
               "nativeQueryRef": "delivery_status",
+              "active": true,
               "displayName": "Delivery"
             }
           ]
@@ -67,8 +68,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

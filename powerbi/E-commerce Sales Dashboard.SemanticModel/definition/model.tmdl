@@ -6,9 +6,18 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-	annotation __PBI_TimeIntelligenceEnabled = 0
+annotation __PBI_TimeIntelligenceEnabled = 0
 
-	annotation PBI_QueryOrder = ["BaseUrl","Orders","Order Items","Customers","Cohort Retention","Seller Groups","Date"]
+annotation PBI_QueryOrder = ["BaseUrl","Orders","Order Items","Customers","Cohort Retention","Seller Groups","Date"]
 
-	annotation PBIDesktopVersion = 2.161.851.0
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Cohort Retention'
+ref table Customers
+ref table Date
+ref table 'Order Items'
+ref table Orders
+ref table 'Seller Groups'
+
+ref cultureInfo en-US
 
