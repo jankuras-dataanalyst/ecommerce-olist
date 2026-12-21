@@ -97,3 +97,11 @@ data/analysis/             the results of the analysis queries
 powerbi/                   the Power BI report (PBIP)
 images/                    screenshots of the report
 ```
+
+## License
+
+Code: [MIT License](LICENSE), © 2026 Jan Kuraś.
+
+Data in `data/` is derived from the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The derived tables in `data/model` and `data/analysis` are shared under the same licence: non-commercial use only, with attribution to Olist, and on the same terms.
+
+This is portfolio work, not financial or investment advice.
