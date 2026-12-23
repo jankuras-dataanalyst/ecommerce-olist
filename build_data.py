@@ -7,7 +7,7 @@ spread over 9 CSV files (orders, items, payments, reviews, customers, products, 
 
 This script:
   1. downloads the dataset (a zip with the CSV files) if it is not in data/raw/ yet,
-  2. loads every CSV file into DuckDB (an SQL database that runs inside Python),
+  2. loads 8 of these files into DuckDB (an SQL database that runs inside Python; geolocation is not needed),
   3. runs the SQL files in sql/model/ - they clean the data and build the tables for Power BI,
   4. checks the result (no duplicates, totals add up),
   5. saves the model tables to data/model/ and runs the SQL files in sql/analysis/,

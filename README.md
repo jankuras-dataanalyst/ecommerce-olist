@@ -11,7 +11,7 @@ SQL analysis and a Power BI dashboard of **97,905 orders** from Olist, a Brazili
 | Question | Answer |
 |---|---|
 | How big is the business? | **15.7 million BRL** of revenue from 97,905 orders and 94,703 customers; the average order is **160 BRL** |
-| When do people buy? | Sales grew quickly during 2017. **Black Friday (November 2017)** was the best month: 7,421 orders, **+53%** compared with October |
+| When do people buy? | Sales grew quickly during 2017. **Black Friday (November 2017)** was the best month: 7,421 orders and **+53% revenue** compared with October |
 | Which products bring the money? | **18 of 74 categories make 80% of revenue** (Pareto). The top three are health & beauty (9.3%), watches & gifts (8.9%) and bed, bath & table (7.7%) |
 | Do a few sellers make most of the sales? | Yes. **The top 10% of sellers make 67% of revenue** and the top 20% make 83% |
 | Does late delivery hurt the review? | Very much. Orders delivered on time get **4.29 / 5** on average. Orders 8+ days late get **1.70 / 5**, and 79% of their reviews have 1 or 2 stars |
@@ -23,6 +23,7 @@ SQL analysis and a Power BI dashboard of **97,905 orders** from Olist, a Brazili
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) on Kaggle (licence CC BY-NC-SA 4.0).
 It has 9 CSV files that are joined by ids: orders, order items, payments, reviews, customers, products, sellers,
 geolocation and a table that translates the category names from Portuguese to English.
+The project uses 8 of them (geolocation is not needed).
 
 ## How it works
 
@@ -31,7 +32,7 @@ Kaggle zip ──> build_data.py ──> DuckDB ──> sql/model/*.sql    ─�
                                         └─> sql/analysis/*.sql ──> data/analysis/*.csv
 ```
 
-1. **`build_data.py`** downloads the data, loads every CSV file into DuckDB (an SQL database that runs inside Python)
+1. **`build_data.py`** downloads the data, loads the 8 CSV files into DuckDB (an SQL database that runs inside Python)
    and runs the SQL files in name order. It also checks the result: there are no duplicate orders or customers, and the totals of
    the orders table and the items table are equal.
 2. **`sql/model/`** cleans the data and builds 3 tables for Power BI:
@@ -56,7 +57,7 @@ Kaggle zip ──> build_data.py ──> DuckDB ──> sql/model/*.sql    ─�
 
 ### Data cleaning decisions
 
-- **Only January 2017 – August 2018.** The months before and after have almost no orders (for example 4 orders in September 2018),
+- **Only January 2017 – August 2018.** The months before and after have almost no orders (16 in September 2018, and 15 of them were canceled),
   which would make the monthly trend look like a collapse.
 - **Canceled and unavailable orders are not sales**, so they are left out. In total 1,536 of 99,441 orders were removed by the rules.
 - **The real customer is `customer_unique_id`.** The column `customer_id` gets a new value with every order (99,441 ids for
@@ -100,8 +101,8 @@ images/                    screenshots of the report
 
 ## License
 
-Code: [MIT License](LICENSE), © 2026 Jan Kuraś.
+Code (Python, SQL and the Power BI project): [MIT License](LICENSE), © 2026 Jan Kuraś. The MIT License does not cover the data.
 
 Data in `data/` is derived from the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The derived tables in `data/model` and `data/analysis` are shared under the same licence: non-commercial use only, with attribution to Olist, and on the same terms.
 
-This is portfolio work, not financial or investment advice.
+This is portfolio work, not financial or investment advice. It is not connected with or endorsed by Olist or Kaggle.

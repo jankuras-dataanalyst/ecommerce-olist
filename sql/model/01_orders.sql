@@ -3,7 +3,7 @@
 --
 -- Cleaning rules:
 --   * only orders placed between January 2017 and August 2018 - the months before and after
---     have almost no orders (for example 4 orders in September 2018), so they would distort monthly trends;
+--     have almost no orders (16 in September 2018, 15 of them canceled), so they would distort monthly trends;
 --   * canceled and unavailable orders are not sales, so they are left out;
 --   * orders without any item are left out (there is nothing to analyse in them);
 --   * a few orders were reviewed twice - only the newest review is kept;
