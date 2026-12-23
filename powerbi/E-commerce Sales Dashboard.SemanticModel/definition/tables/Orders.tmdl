@@ -36,7 +36,7 @@ table Orders
 	/// Share of reviews with 1 or 2 stars out of 5.
 	measure 'Bad Reviews %' =
 			VAR ReviewedOrders = CALCULATE(COUNTROWS(Orders), NOT ISBLANK(Orders[review_score]))
-			VAR BadOrders = CALCULATE(COUNTROWS(Orders), Orders[review_score] <= 2)
+			VAR BadOrders = CALCULATE(COUNTROWS(Orders), Orders[review_score] IN {1, 2})
 			RETURN
 			    DIVIDE(BadOrders, ReviewedOrders) * 100
 		formatString: #,0.0
