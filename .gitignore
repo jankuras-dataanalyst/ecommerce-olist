@@ -1,0 +1,7 @@
+# Files that stay on my computer
+.venv/
+.ipynb_checkpoints/
+
+# Raw data: over 100 MB, 1_download_data.py downloads it
+data/raw/
+data/olist.zip
